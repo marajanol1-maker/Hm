@@ -1,0 +1,6 @@
+{
+  "name": "What is your house?",
+  "description": "اختبار شخصية فانتازي تفاعلي يحدد بيتك أو عائلتك أو مملكتك في عوالم هاري بوتر وصراع العروش وسيد الخواتم عبر مقياس نفسي من ٥ مستويات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

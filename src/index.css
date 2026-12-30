@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Amiri", Georgia, serif;
+  --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --realm-bg: #07080c;
+  --realm-surface: #0f1118;
+  --realm-surface-hover: #171a24;
+  --realm-border: rgba(212, 175, 55, 0.2);
+  --realm-accent: #d4af37;
+  --realm-accent-soft: rgba(212, 175, 55, 0.14);
+  --realm-text: #f4efe6;
+  --realm-muted: #b5ae9e;
+}
+
+html {
+  background-color: var(--realm-bg);
+  color: var(--realm-text);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+html[dir="ltr"] {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: "Amiri", "Cinzel", Georgia, serif;
+  letter-spacing: 0;
+}
+
+html[dir="ltr"] .font-display,
+html[dir="rtl"] .font-display[dir="ltr"] {
+  font-family: "Cinzel", "Amiri", Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Realm color atmospheres */
+[data-realm="portal"] {
+  --realm-bg: #07080c;
+  --realm-surface: #0e1017;
+  --realm-surface-hover: #151923;
+  --realm-border: rgba(212, 175, 55, 0.18);
+  --realm-accent: #d4af37;
+  --realm-accent-soft: rgba(212, 175, 55, 0.12);
+  --realm-text: #f4efe6;
+  --realm-muted: #aea697;
+}
+
+[data-realm="harry-potter"] {
+  --realm-bg: #080b14;
+  --realm-surface: #111526;
+  --realm-surface-hover: #191f38;
+  --realm-border: rgba(224, 169, 67, 0.25);
+  --realm-accent: #e0a943;
+  --realm-accent-soft: rgba(224, 169, 67, 0.15);
+  --realm-text: #f6efe2;
+  --realm-muted: #b8b0a2;
+}
+
+[data-realm="game-of-thrones"] {
+  --realm-bg: #090b0f;
+  --realm-surface: #12151b;
+  --realm-surface-hover: #1b2029;
+  --realm-border: rgba(184, 79, 65, 0.28);
+  --realm-accent: #d46252;
+  --realm-accent-soft: rgba(212, 98, 82, 0.15);
+  --realm-text: #eceef2;
+  --realm-muted: #a4adb8;
+}
+
+[data-realm="lord-of-the-rings"] {
+  --realm-bg: #060d0a;
+  --realm-surface: #0d1914;
+  --realm-surface-hover: #14251e;
+  --realm-border: rgba(198, 168, 96, 0.26);
+  --realm-accent: #c6a860;
+  --realm-accent-soft: rgba(110, 168, 143, 0.16);
+  --realm-text: #f0efe7;
+  --realm-muted: #a5b4ab;
+}
+
+@keyframes float-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--p-opacity, 0.5);
+  }
+  80% {
+    opacity: var(--p-opacity, 0.4);
+  }
+  100% {
+    transform: translate3d(var(--p-dx, 18px), -120px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-emblem {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reveal-emblem {
+  animation: reveal-emblem 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.particle-dot {
+  animation: float-drift var(--p-dur, 12s) linear infinite;
+  animation-delay: var(--p-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-dot,
+  .animate-fade-up,
+  .animate-reveal-emblem {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
